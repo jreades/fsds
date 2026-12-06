@@ -57,3 +57,8 @@ General lessons from working sessions, as `[LEARN:category]` entries. Machine- a
 - [LEARN:sessions] Too many neighbour discussions → about 3 after the break; the rest become ask-and-answer (flow and time).
 - [LEARN:practicals] Unseeded `.sample()` → always `random_state=SEED` (from the data-definition include); students take a different sample as their own mistake.
 - [LEARN:practicals] Test code in the conda `sds` env; the repo `.venv` only has pymupdf.
+- [LEARN:sessions] A concept (dummies) was used in a predict-the-output snippet, then explained seven slides later → explain first; use the predict slide afterwards as a check of understanding.
+- [LEARN:sessions] Predict-the-output answers typed by hand → generate each answer from the question's own executed chunk (`output: false`, then print its variables inside the `answers` wrapper).
+- [LEARN:slides] Overflow fixed with `{.smaller}` → redesign instead (columns, a fragment build, a recap slide, code in notes, a one-line generated answer).
+- [LEARN:sessions] A data example used once and dropped → carry one small dataset through a whole sequence (raw HTML → cleaned → dummies/one-hot → BoW → TCM) so the rows stay fixed and only the columns change.
+- [LEARN:tools] `.venv/bin/python` missing after a Homebrew Python upgrade → use the conda `sds` env (pymupdf installed there 2026-12-06).

@@ -4,7 +4,8 @@ email: "j.reades@ucl.ac.uk"
 title: "Describing a Place<br />or Shaping It?"
 other: ""
 format: revealjs
-answers: false
+code-overflow: wrap
+answers: true
 title-slide-attributes:
   data-background-image: "/img/web/title-slide.png"
   data-background-size: stretch
@@ -12,7 +13,7 @@ title-slide-attributes:
   data-background-color: "#4e3c56"
   data-notes: "Run sheet (120 min). 0–4: last week's exit tickets + the question. 4–26: admin, then the group slot (a randomly selected group presents its draft answer to Question 2, then feedback). This comes first and is protected. 26–48: reading verdict. 48–51: practical intro.
 
-51–58: break. 58–70: predict the output (4 snippets; 3 if behind). 70–82: bridge (3 slides). 82–104: 'From Words to Numbers' (6 slides). 104–110: buffer. 110–120: exit ticket (the last two slides of this deck).
+51–58: break. 58–67: predict the output (3 snippets; 2 if behind). 67–76: cleaning text (3 slides). 76–86: encoding text (5 slides, including a dummies check). 86–106: the problem of context (8 slides). 106–110: buffer. 110–120: exit ticket (the last two slides of this deck).
 
 How to run the room: never ask for volunteers or pick out individuals. Walk to a row and ask 'What did you two decide?' Ask which reading they used only after they've answered. Every neighbour discussion starts with 1 minute of silent writing. If there's spare time, give it to neighbour discussion, not more talking."
 ---
@@ -195,7 +196,7 @@ Reading notes: place branding (the neighbourhood name as a signal of prestige). 
 
 ## Reades (2022)
 
-> Knowing which bit of text contains locational information simplifies things enormously because we can be a lot ‘stupider’ in our approach [...] ~ @Reades:2022 [p.23]
+> Knowing which bit of text contains locational information simplifies things enormously because we can be a lot 'stupider' in our approach [...] ~ @Reades:2022 [p.23]
 
 ::: {.notes}
 
@@ -207,7 +208,7 @@ Link to Question 2: the strings in the listings (host names, descriptions) have 
 
 . . .
 
-> [...] to imagine that ‘address matching’ is a straightforward process that can be ‘tacked on’ later is to set yourself up for frustration, and possibly failure. ~ @Reades:2022 [p.24]
+> [...] to imagine that 'address matching' is a straightforward process that can be 'tacked on' later is to set yourself up for frustration, and possibly failure. ~ @Reades:2022 [p.24]
 
 ::: {.notes}
 
@@ -226,7 +227,7 @@ Reading notes: the Soviet-era factory data example (places that no longer exist,
 
 These are the bullets from `Week 8 Session.md`, as written.
 
-**Clock: 48:00.** Then the break (51–58). After the break: predict the output, the bridge, then the talk on how words become numbers.
+**Clock: 48:00.** Then the break (51–58). After the break: predict the output, cleaning text, encoding text, then the problem of context.
 
 :::
 
@@ -236,15 +237,16 @@ Pairs. No laptops. Vote with your fingers.
 
 ::: {.notes}
 
-**Clock: 58:00.** A warm-up after the break: 3 minutes a snippet, finish by 70:00. If you're behind, drop one.
+**Clock: 58:00.** A warm-up after the break: 3 minutes a snippet, finish by 67:00. If you're behind, drop one.
 
 Pairs means *whoever is sitting next to you*. 30 seconds to agree, then fingers up together. Reveal, then ≤ 60 seconds on the story. Tell video stories as "In the video, Jon...".
 
 :::
 
-## 1. What Does the Group Capture? {.smaller}
+## 1. What Does the Group Capture?
 
-```python
+```{python}
+#| output: false
 import re
 s = "'That will be $1,000,000, he said...'"
 m = re.search(r'\$((\d+,){2,}\d+)',s)
@@ -259,10 +261,14 @@ What does it print?
 3. `1,000,000,`
 4. `None`
 
-::: {.content-visible when-meta="answers"}
+:::: {.content-visible when-meta="answers"}
 . . .
 
-**Answer: 2.** `1,000,000`.
+```{python}
+#| echo: false
+#| output: asis
+print(f"**Answer: 2.** `{m.group(1)}`")
+```
 
 ::: {.notes}
 
@@ -271,19 +277,20 @@ The expected wrong answers are 1 (people forget the `$` is outside the brackets)
 Say: `group(0)` is everything that matched, and `group(1)` is only the part in the first brackets. The pattern is a decision about what counts as the number.
 
 :::
-:::
+::::
 
-## 2. Does Case Matter? {.smaller}
+## 2. Does Case Matter?
 
-```python
+```{python}
+#| output: false
 import re
 s = '123foo456'
 
-m = re.search('FOO',s)
-print(f"First search: {m}")
+m1 = re.search('FOO',s)
+print(f"First search: {m1}")
 
-m = re.search('FOO',s,re.IGNORECASE)
-print(f"Second search: {m}")
+m2 = re.search('FOO',s,re.IGNORECASE)
+print(f"Second search: {m2}")
 ```
 
 What does it print?
@@ -293,10 +300,14 @@ What does it print?
 3. A match for `'foo'`, then a match for `'foo'`
 4. An error
 
-::: {.content-visible when-meta="answers"}
+:::: {.content-visible when-meta="answers"}
 . . .
 
-**Answer: 2.** `First search: None`, then `Second search: <re.Match object; span=(3, 6), match='foo'>`.
+```{python}
+#| echo: false
+#| output: asis
+print(f"**Answer: 2.** `First search: {m1}`, then `Second search: {m2}`")
+```
 
 ::: {.notes}
 
@@ -305,16 +316,18 @@ The expected wrong answer is 1 or 4. Count hands.
 Say: a failed search doesn't raise an error: it returns `None`. That's week 6 again: nothing was found, and the code doesn't tell you whether that is because there's nothing there or because your pattern was too strict.
 
 :::
-:::
+::::
 
-## 3. Where Does It Split? {.smaller}
+## 3. Where Does It Split?
 
-```python
+```{python}
+#| output: false
 import re
 s = '123foo456foo789'
 
 rs = re.sub('foo',' ',s)
-print(re.split(' ',rs))
+parts = re.split(' ',rs)
+print(parts)
 ```
 
 What does it print?
@@ -324,10 +337,14 @@ What does it print?
 3. `['123', 'foo', '456', 'foo', '789']`
 4. `['123 456 789']`
 
-::: {.content-visible when-meta="answers"}
+:::: {.content-visible when-meta="answers"}
 . . .
 
-**Answer: 2.** `['123', '456', '789']`.
+```{python}
+#| echo: false
+#| output: asis
+print(f"**Answer: 2.** `{parts}`")
+```
 
 ::: {.notes}
 
@@ -336,40 +353,226 @@ The expected wrong answer is 4 (people stop after the `sub`). Count hands.
 Say: `sub` replaced each `foo` with a space, and `split` cut on the spaces. You've turned an unstructured string into a list you can count. That is cleaning text.
 
 :::
-:::
+::::
 
-## 4. Which Article Is All Zeros? {.smaller}
+# Cleaning Text
 
-```python
-import pandas as pd
+## What Would You Search For?
 
-topics = pd.Series(['News', 'Culture', 'Politics', 'Entertainment'],
-                   index=['Article 1', 'Article 2', 'Article 3', 'Article 4'])
-print(pd.get_dummies(topics, drop_first=True, dtype=int))
+You want listings where the host **shares** the home. Write the pattern.
+
+- It must match: *Sharing a flat*, *shared kitchen*, *we share*.
+- It must not match: *file-sharing*.
+
+:::: {.content-visible when-meta="answers"}
+. . .
+
+```{python}
+#| echo: false
+#| output: asis
+import re
+wanted = ['Sharing a flat', 'shared kitchen', 'we share']
+unwanted = ['file-sharing']
+for p in [r'\bshar(e|ed|es|ing)\b', r'(?<![-\w])shar(e|ed|es|ing)\b']:
+    hits = [t for t in wanted if re.search(p, t, re.IGNORECASE)]
+    bad = [t for t in unwanted if re.search(p, t, re.IGNORECASE)]
+    print(f"- `{p}` matches {len(hits)} of {len(wanted)}, and "
+          + (f"**also matches *{bad[0]}***." if bad else f"skips *{unwanted[0]}*."))
 ```
 
+::: {.notes}
+
+Both patterns are run with `re.IGNORECASE`, otherwise neither matches *Sharing*.
+
+Pattern 1: easy to read, and catches every form of the word. But a hyphen counts as a word boundary, so `\b` is happy with *file-sharing*.
+
+Pattern 2: `(?<![-\w])` is a *lookbehind*: "not straight after a hyphen or a letter". It skips *file-sharing* (and *timeshare*), but it's much harder to read, and nobody writes it first time. Ask: "Which would you rather explain in your briefing?"
+
+Neither finds *flatmate* or *roommate*: that's the next step.
+
+:::
+::::
+
+::: {.notes}
+
+**Clock: 67:00.** Three slides, finish by 76:00.
+
+1 minute of silent writing, then 2 minutes with neighbours. Ask two pairs: "What did you two write?" Then reveal the two patterns and compare them with what the pairs wrote.
+
+Then: it picks up a tiny proportion. Look at the descriptions and see what else is buried in them (flatmates, roommates), and split them into patterns you test separately, or roll them into one. It's iterative, and the computer doesn't mind doing it 100 million times.
+
+Link to Question 2: this is how you'd go from "hosts who list entire homes" to hosts whose text suggests a shared home. Whoever writes the pattern decides who is "professional".
+
+:::
+
+## Stripping HTML
+
+Listing descriptions are written in a web form, so they contain HTML.
+
+```{python}
+from bs4 import BeautifulSoup
+s = 'Cosy house,<br />garden'
+BeautifulSoup(s, 'html.parser').get_text(" ")
+```
+
+`BeautifulSoup` reads the HTML; `get_text(" ")` keeps only the text, with a space where each tag was.^[You'll use `BeautifulSoup` if you do the bonus practical (Part 2).]
+
+::: {.notes}
+
+Say: `<br />` is a line break. Without the `" "`, you'd get *house,garden*, and 'house,garden' would look like one word to anything that splits on spaces.
+
+There is no `.str` method for this, which is why the next slide needs `apply`.
+
+:::
+
+## Why `apply`?
+
+```{python}
+#| echo: false
+import pandas as pd
+raw = pd.Series(['Cosy house,<br />garden', 'Cosy flat,<br />Thames view',
+                 'Thames flat,<br />Thames view', 'Shared flat,<br />room'],
+                index=['Listing 1', 'Listing 2', 'Listing 3', 'Listing 4'])
+```
+
+```{python}
+cleaned = raw.apply(lambda x: BeautifulSoup(x, 'html.parser').get_text(" "))
+pd.DataFrame({'raw': raw, 'cleaned': cleaned})
+```
+
+Pandas decides the order. All it requires is that **each row is independent of every other row**.
+
+::: {.notes}
+
+This is the same line as the first `apply` in the bonus practical (Part 2), run on four made-up listings: the Inside Airbnb descriptions contain HTML such as `<br />`, and this strips it out row by row. The cleaned column is the data for the Encoding Text section. The core practical doesn't use `apply`, so this is where most students see it. Something like `.lower()` doesn't need `apply` (`.str.lower()` already does it); there is no built-in for stripping HTML.
+
+Say: text is richer and harder to work with than numbers, so any benefit from computing it faster pays off. Each piece of text is like a whole new data set. `apply` lets Python and pandas choose how to process the rows, in any order, provided each row is self-contained. Looping over every row and column one at a time is the slowest possible way.
+
+Link back to week 5: functions that take an input and return an output are what let a computer divide the work.
+
+:::
+
+# Encoding Text
+
+## Four Listings
+
+```{python}
+#| echo: false
+import pandas as pd
+df = pd.DataFrame({
+  'type': ['House', 'Flat', 'Flat', 'Room'],
+  'desc': cleaned})
+df
+```
+
+Each listing has **one** type, but **many** words.
+
+::: {.notes}
+
+**Clock: 76:00.** Five slides, finish by 86:00. These are the cleaned descriptions from the `apply` slide. On every slide that follows, the rows stay the same: only the columns change.
+
+Say: 'flat' is both a type and a word. As a type, a listing is a flat or it isn't. As a word, it can appear once, twice, or not at all.
+
+:::
+
+## Dummies
+
+```{python}
+pd.get_dummies(df['type'], drop_first=True, dtype=int)
+```
+
+Three types, **two** columns. Which type disappeared?
+
+::: {.notes}
+
+Ask the room, and answer it yourself after a pause: Flat has gone, and both flats are all zeros. Flat is the *baseline*: a row with no `1` is a flat.
+
+Don't say why Flat was dropped (it is first alphabetically, not first in the data). The check after the next slide tests it.
+
+:::
+
+## One-Hot
+
+```{python}
+pd.get_dummies(df['type'], dtype=int)
+```
+
+Three types, **three** columns. Every row has exactly one `1`.
+
+::: {.notes}
+
+Say: one-hot keeps every category, so there is no baseline. Dummies are for regression, where the baseline column would be redundant; one-hot is what you'd use for machine learning, and for words.
+
+:::
+
+## Check: Which Article Is All Zeros?
+
+:::: {.columns}
+::: {.column width="55%"}
+```{python}
+#| output: false
+#| code-wrap: true
+topics = pd.Series(
+  ['News', 'Culture', 'Politics', 'Entertainment'],
+  index=['Article 1', 'Article 2', 'Article 3', 'Article 4'])
+d = pd.get_dummies(topics, drop_first=True, dtype=int)
+print(d)
+```
+:::
+::: {.column width="45%"}
 Each row is one article. Which article has a `0` in every column?
 
 1. Article 1 (News)
 2. Article 2 (Culture)
 3. Article 3 (Politics)
 4. Article 4 (Entertainment)
+:::
+::::
 
-::: {.content-visible when-meta="answers"}
+:::: {.content-visible when-meta="answers"}
 . . .
 
-**Answer: 2.** `get_dummies` drops the *first category in alphabetical order*: Culture.
+```{python}
+#| echo: false
+#| output: asis
+base = sorted(topics.unique())[0]
+cols = list(d.columns)
+print(f"**Answer: 2.** {base} comes first alphabetically, so it's the baseline: "
+      f"the columns are {', '.join(cols[:-1])} and {cols[-1]}.")
+```
 
 ::: {.notes}
 
-The 8.4 Dummy Columns slide leaves out Entertainment, which is not the category `get_dummies` drops. The expected wrong answer is 4 (the last row, as on the slide). Count hands.
+Pairs, fingers, as in Predict the Output. If most of the room gets it, move on. If 4 wins (the last row), go back to the Dummies slide: Flat was dropped although it isn't the first row.
 
-Say: with $n$ categories a dummy encoding has $n-1$ columns, so one category becomes the baseline and is represented by all zeros. Someone chose the baseline, and here it was alphabetical order. One-hot encoding keeps all $n$ columns, so a document that fits no category can be all zeros.
+The 8.4 Dummy Columns slide leaves out Entertainment, which is not the category `get_dummies` drops.
+
+Say: someone chose the baseline, and here it was alphabetical order.
 
 :::
+::::
+
+## Bag of Words
+
+```{python}
+words = df['desc'].str.lower().str.findall(r'\w+').explode()
+bow = pd.get_dummies(words, dtype=int).groupby(level=0).sum()
+bow
+```
+
+One-hot encode **each word**, then add them up for each listing.
+
+::: {.notes}
+
+Walk through the two lines: today's regex (`\w+`) splits the text into words; `explode` gives each word its own row (keeping the listing as the index); `get_dummies` one-hot encodes the words; `groupby(level=0).sum()` adds them back up for each listing.
+
+Point at Listing 3: `thames` is 2. A bag of words keeps the *counts*, so a listing that mentions the Thames twice looks different from one that mentions it once. TF/IDF then down-weights the words that appear everywhere.
+
+In practice you'd use `CountVectorizer` from scikit-learn, which also handles stop words ('the', 'a', 'in'): that's in the bonus practical.
+
 :::
 
-# What Is a Word Worth?
+# The Problem of Context
 
 ## What Does 'Cozy' Mean?
 
@@ -381,35 +584,59 @@ How would a pattern find the *same* word with *different* meanings?
 
 ::: {.notes}
 
-**Clock: 70:00.** Three slides, finish by 82:00.
+**Clock: 86:00.** Eight slides, finish by 106:00.
 
 1 minute of silent writing: "What does 'cosy' mean in a listing for a London flat? In the Highlands?" Then 2 minutes with neighbours. Ask two pairs, not individuals.
 
-Say: in a London flat, "cosy" means you're lucky if a bed and a toilet fit. In Scotland it means it's insulated. A regular expression finds the word; it can't tell you what the word meant. That takes context, which is what embeddings try to learn.
+Say: in a London flat, "cosy" means you're lucky if a bed and a toilet fit. In Scotland it means it's insulated. In our bag of words, 'cosy' in the house and 'cosy' in the flat were the same column. A regular expression finds the word; it can't tell you what the word meant. That takes context: the simplest version is to record which other words appear with it.
 :::
 
-## What Would You Search For?
+## Back to the Four Listings
 
-You want listings where the host **shares** the home. Write the pattern.
-
-- It must match: *Sharing a flat*, *shared kitchen*, *we share*.
-- It must not match: *file-sharing*.
+```{python}
+#| echo: false
+df
+```
 
 ::: {.notes}
 
-1 minute of silent writing, then 2 minutes with neighbours. Ask two pairs: "What did you two write?"
-
-A pattern that works on those examples: `(?<![-\w])shar(?:e|es|ed|ing)\b`, case-insensitive. A simpler `\bshar(e|ed|es|ing)\b` also matches *file-sharing*, because a hyphen is a word boundary. Don't give the answer first.
-
-Then: it picks up a tiny proportion. Look at the descriptions and see what else is buried in them (flatmates, roommates), and split them into patterns you test separately, or roll them into one. It's iterative, and the computer doesn't mind doing it 100 million times.
-
-Link to Question 2: this is how you'd go from "hosts who list entire homes" to hosts whose text suggests a shared home. Whoever writes the pattern decides who is "professional".
+The same table as at the start of Encoding Text, so you can flip between this and the next slide. Ask: "Which words appear in the same listing?"
 
 :::
 
-## How Big Is the Table?
+## Which Words Appear Together? {.smaller}
 
-- A corpus with 10,000 words has a term co-occurrence matrix of size $10,000^{2}$ (100,000,000).
+```{python}
+b = (bow > 0).astype(int)
+tcm = b.T @ b
+tcm
+```
+
+```{python}
+#| echo: false
+def both(w1, w2):
+    return ' and '.join(b.index[(b[w1] > 0) & (b[w2] > 0)])
+```
+
+A term co-occurrence matrix (TCM): one row **and** one column per word.
+
+- `thames` & `view` = `{python} int(tcm.loc['thames', 'view'])`: both words are in `{python} both('thames', 'view')`.
+- `cosy` & `house` = `{python} int(tcm.loc['cosy', 'house'])`: both words are only in `{python} both('cosy', 'house')`.
+
+::: {.notes}
+
+Say: `b` records only whether a word appears in a listing. Multiplying it by its own transpose counts, for each pair of words, how many listings contain both. The diagonal is the number of listings that contain each word.
+
+Here 'together' means 'in the same listing'. Real models usually use a window of a few words either side, but the table has the same shape.
+
+Point at `cosy`: it co-occurs with both `house` and `flat`, so its row is a record of its context. But it is still one row: the house's 'cosy' and the flat's 'cosy' are mixed together. Separating them needs far more text, and a far bigger table.
+
+:::
+
+## How Big is a TCM?
+
+- Our 4 listings have 8 words, so the TCM has $8^{2}$ (64) cells.
+- A corpus with 10,000 words has one of size $10,000^{2}$ (100,000,000).
 - A corpus with 50,000 words has one of size $50,000^{2}$ (2,500,000,000).
 
 . . .
@@ -420,54 +647,15 @@ Embeddings squash the columns, not the rows.
 
 Say: every word needs a row, because throwing away rows is throwing away vocabulary. What the embedding does is compress the columns into a much smaller number, while keeping the relationships between words.
 
-Ask the room, and answer it yourself after a pause: "If most pairs of words never occur together, what does that tell you about the table?" (It's almost all zeros.)
-
-:::
-
-# From Words to Numbers
-
-## Why `apply`?
-
-```python
-cleaned = sample.apply(lambda x: BeautifulSoup(x, 'html.parser').get_text(" "))
-```
-
-Pandas decides the order. All it needs is that **each row can be handled on its own**.
-
-::: {.notes}
-
-**Clock: 82:00.** Six slides, finish by 104:00.
-
-This is the first `apply` in the bonus practical (Part 2): the Inside Airbnb descriptions contain HTML such as `<br />`, and this strips it out row by row. The core practical doesn't use `apply`, so this is where most students see it. Something like `.lower()` doesn't need `apply` (`.str.lower()` already does it); there is no built-in for stripping HTML.
-
-Say: text is richer and harder to work with than numbers, so any benefit from computing it faster pays off. Each piece of text is like a whole new data set. `apply` lets Python and pandas choose how to process the rows, in any order, provided each row is self-contained. Looping over every row and column one at a time is the slowest possible way.
-
-Link back to week 5: functions that take an input and return an output are what let a computer divide the work.
-
-:::
-
-## Dummy Columns, One-Hot, Bag of Words
-
-| | Climate | Flat | Thames |
-|---|---|---|---|
-| Listing 1 | 0 | 2 | 1 |
-| Listing 2 | 1 | 1 | 0 |
-
-. . .
-
-One column per word. Most of the table is zeros.
-
-::: {.notes}
-
-Say: the dummy and one-hot columns on the first slide of 8.4 were about categories. The bag of words keeps the *counts*, so a listing that mentions the Thames three times looks different from one that mentions it once. TF/IDF then down-weights the words that appear everywhere.
-
-The numbers in the table are illustrative.
+Ask the room, and answer it yourself after a pause: "If most pairs of words never occur together, what does that tell you about the table?" (It's almost all zeros. Even in our 8 × 8 table, half the cells are zero.)
 
 :::
 
 ## Words Near Words
 
+::: {style="margin-top: 100px; font-size: 75pt;"}
 > King − man + woman ≈ queen
+:::
 
 . . .
 
@@ -527,7 +715,7 @@ Link to the practical: the core practical selects listings by what the text says
 
 No neighbour discussion here: this is the summary, and the exit ticket comes next. Say: in your briefing, explain how you went from text to a number, because each of these is a decision.
 
-If time is short, drop "Dummy Columns, One-Hot, Bag of Words", then "Who Wrote the Data?".
+If time is short, drop "Which Words Appear Together?" (go straight to the sizes on "How Big is a TCM?"), then "Who Wrote the Data?", then "Why `apply`?".
 
 :::
 
