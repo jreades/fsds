@@ -5,7 +5,7 @@ title: "What Does a Geographer<br />Add to Data Science?"
 other: ""
 format: revealjs
 code-overflow: wrap
-answers: false
+answers: true
 title-slide-attributes:
   data-background-image: "/img/web/title-slide.png"
   data-background-size: stretch
@@ -204,9 +204,9 @@ In 2025 you promised to check whether the five questions must be headings. They 
 
 ## How I Used AI This Year
 
-- **NotebookLM:** the study guides.
-- **Copilot** (in VS Code): auto-completion.
-- **Claude Code:** planning, reviewing and building the materials, including the in-person sessions.
+- **NotebookLM:** generating study guides.
+- **Copilot** (in VS Code): auto-completing code.
+- **Claude Code^[*Note*: not the desktop app.]:** planning and building materials.^[Including the in-person sessions.]
 
 . . .
 
@@ -216,7 +216,7 @@ Your briefing needs an AI declaration. This is mine.
 
 **Clock: 50:00.** Four slides, 7 minutes in all. Moved from the week 10 wrap-up (10.2), because week 10 is after the deadline.
 
-Say: last year it was ChatGPT too. I've dropped it, partly for its personality and partly because Claude Code helps me get things done.
+Say: last year it was ChatGPT too. I've dropped it, partly for its personality and partly because Claude Code helps me get things done *faster* and *better*. I haven't tried Codex.
 
 Link to the [AI policy](../assessments/index.qmd#use-of-ai): category 2, assistive use. Keep a short record as you go (tool, purpose, what you changed). That's all this slide is.
 
@@ -224,48 +224,60 @@ Link to the [AI policy](../assessments/index.qmd#use-of-ai): category 2, assisti
 
 ## Where It Helped Most
 
-Filling the gaps around things I already had:
+Filling in the gaps around things I already knew:
 
 1. I knew what I wanted to achieve: a flipped classroom.
 2. I had the background and vocabulary to discuss the problem.
-3. I had a mental model of how the term fits together, so I could describe the learning journey.
+3. I had a mental model of how the term fit together, so I could describe the learning journey.
 4. I had your feedback, and I wanted to act on it.
-5. I knew I *didn't* have much pedagogical depth in making a flipped classroom work.
+5. I knew that I *didn't* have experience of making a flipped classroom work.
 
 ::: {.notes}
 
-This is the substantive point. It worked where I could say what I wanted and judge what came back, and it filled the gap I knew I had (5). The same applied to Quarto: the plugins and parameters behind this site.
+This is the point. AI worked where I could say what I wanted and judge what came back, and it filled the critical gap in my experience (5). 
 
-Say: the first four are things you also have for your briefing (a question, your readings, the course, our feedback). If you don't have them, the tool has nothing to fill gaps around.
+The same applied to Quarto. I had already written my own plugin in Lua for the site, but I kept running into new niggles that I knew it would take me a couple of hours to fix myself. I could ask for a plugin in and get working code in 2 or 3 minutes. But that was because I could precisely describe what I wanted to achieve.
+
+The first four points above are things **you** have for your briefing (a question, your readings, the course, our feedback). If you don't have these, the tool can't fill gaps.
 
 :::
 
-## The Pivot
+## Stop and Look!
 
-- Ollie's sessions in weeks 4 and 5 used the readings as a starting point for his own research.
-- I saw the difference in the room.
-- So I chose readings I could present and discuss together, with some guidance on how they fit...
-- ...and that gave the tool something to build suggestions and slides from.
+No amount of AI can fill in for *being there*:
+
+- Ollie's sessions in weeks 4 and 5 used the readings as a starting point for talking about his own research.
+- I saw the difference in engagement in the room.
+- So I changed up the readings and gave Claude some guidance on how they fit...
+
+. . . 
+
+- ...and that gave the tool something from which to build draft slides.
 
 ::: {.notes}
 
-Say: the change came from watching you, not from the tool. I made the call about what worked; it helped me rebuild the sessions around it from week 6.
+So the change came from watching you, not from the tool. I used my judgement of what worked and AI helped me to quickly rebuild the sessions around the new approach from week 6.
 
 :::
 
 ## The Technical Bits
 
-- I gave it my annotated PDFs, and it picked out the passages worth a question in class.
-- You asked for slides before class. A Quarto setting that hides the predict-the-output answers took an afternoon, not days of reading documentation.
-- It couldn't check a quote against a scanned page, so it flagged every one for me to check.
+- **I wanted more interactivity**. I gave it my annotated PDFs, and it proposed passages that linked technical and theoretical content with a question in class.
+- **You wanted slides before class**. I asked it to write a Quarto setting to hide the predict-the-output answers that I could turn on and off.
+- **I wanted in-class code tests**. It picked out examples from the pre-recorded suggestions, but I had it change from hard-coded to dynamic answers.
 
 . . .
 
-**Co-pilot, not co-author.** I'm accountable for every slide; you're accountable for every line of your briefing.
+**Co-pilot, not co-author.** I am accountable for every slide, and you are accountable for every line of your briefing. Don't trust. Verify.
 
 ::: {.notes}
 
 Keep this brief: the point is the last line, which is the AI policy in one sentence.
+
+See also: 
+
+- Crib sheets: I wanted a reference you'd keep after each practical, so I asked it to pull the code you'd reuse into a Crib Sheet at the end of Practicals 8--12.
+- Accessibility: Quarto's accessibility checker (axe) flagged problems on the site that I didn't know how to fix, so I asked it to fix them: the navigation bar, scrolling code blocks, and a script that fixes each page after rendering.
 
 Last year's closing line still holds: in *every* case, I had to curate the output.
 
@@ -304,10 +316,8 @@ Pairs means *whoever is sitting next to you*. 30 seconds to agree, then fingers 
 
 :::
 
-## 1. How Many Rows?
+## 1. How Many Rows? {.scrollable}
 
-:::: {.columns}
-::: {.column width="60%"}
 ```{python}
 #| output: false
 import pandas as pd
@@ -324,16 +334,13 @@ for how in ['inner', 'left', 'outer']:
   rows[how] = len(pd.merge(df1, df2, how=how, on='SensorID'))
   print(rows[how])
 ```
-:::
-::: {.column width="40%"}
-What does it print?
+
+What does this code print?
 
 1. `4`, `5`, `6`
 2. `4`, `6`, `7`
 3. `5`, `5`, `7`
 4. `4`, `6`, `6`
-:::
-::::
 
 :::: {.content-visible when-meta="answers"}
 . . .
@@ -353,10 +360,8 @@ Say: the inner join keeps only the sensors in both (1, 3, 4), and sensor 1 match
 :::
 ::::
 
-## 2. What Is the Average Age?
+## 2. What Is the Average Age? {.scrollable}
 
-:::: {.columns}
-::: {.column width="60%"}
 ```{python}
 #| output: false
 import pandas as pd
@@ -370,16 +375,13 @@ df = pd.DataFrame({
 grouped_df = df.groupby('class').age.agg(['sum','mean'])
 print(grouped_df.loc[3,'mean'])
 ```
-:::
-::: {.column width="40%"}
-What does it print?
+
+What does this print?
 
 1. `17.0`
 2. `21.25`
 3. `nan`
 4. An error
-:::
-::::
 
 :::: {.content-visible when-meta="answers"}
 . . .
@@ -401,34 +403,47 @@ Say: pandas skips the missing value, so the mean is over four people, not five. 
 :::
 ::::
 
-## 3. Who Is Inside the Borough?
+## 3. Who Is Inside the Borough? {.scrollable}
 
-:::: {.columns}
-::: {.column width="60%"}
 ```{python}
 #| output: false
 import geopandas as gpd
 from shapely.geometry import box, Point
 
-hackney = gpd.GeoDataFrame({'NAME': ['Hackney']},
+bbox = gpd.GeoDataFrame({'NAME': ['Bounding box']},
             geometry=[box(0, 0, 1, 1)])
 gdf = gpd.GeoDataFrame({'id': [1, 2, 3]},
-        geometry=[Point(0.5, 0.5), Point(1, 0.5), Point(2, 2)])
+        geometry=[Point(0.5, 0.5), Point(1, 0.5), Point(2, 1.25)])
 
-within = gpd.sjoin(gdf, hackney, predicate='within')
-inter  = gpd.sjoin(gdf, hackney, predicate='intersects')
+within = gpd.sjoin(gdf, bbox, predicate='within')
+inter  = gpd.sjoin(gdf, bbox, predicate='intersects')
 print(len(within))
 print(len(inter))
 ```
-:::
-::: {.column width="40%"}
+
 The second point is exactly on the boundary. What does it print?
 
+:::: {.columns}
+
+::: {.column width="30%"}
 1. `1`, then `1`
 2. `1`, then `2`
 3. `2`, then `2`
 4. `2`, then `3`
 :::
+
+::: {.column width="65%"} 
+```{python}
+#| echo: false
+import matplotlib.pyplot as plt
+f, ax = plt.subplots(1,1,figsize=(7,2.5))
+bbox.plot(ax=ax, linewidth=2, edgecolor='red', color='None')
+gdf.plot(ax=ax, linewidth=1, edgecolor='blue')
+ax.xaxis.set_ticklabels([]);
+ax.yaxis.set_ticklabels([]);
+```
+:::
+
 ::::
 
 :::: {.content-visible when-meta="answers"}
@@ -453,9 +468,9 @@ Say: a point on the edge is not *within* the borough but does *intersect* it. Th
 
 ## Which Join Did You Use?
 
-:::: {.content-visible when-meta="answers"}
-The sensors from snippet 1, joined three ways:
+Recall: the sensors from [snippet 1](#how-many-rows), joined three ways.
 
+:::: {.content-visible when-meta="answers"}
 ```{python}
 #| echo: false
 joins = {}
@@ -471,7 +486,7 @@ pd.DataFrame(joins).T
 
 . . .
 
-For **Question 3**: how many properties are affected by the proposal? Which join gave you that number?
+So when you want to know how many properties are affected by the proposal, which join can give you that number?
 
 ::: {.notes}
 
@@ -487,14 +502,18 @@ Say: every join answers "which things count?". With an inner join the properties
 
 ## What's the 'Right' Order?
 
-1. Do the *easy* joins first (keys, enumerations).
-2. Do the *hard* joins last (spatial queries).
+*Find me a nearby family-style Italian restaurant in New York.*
+
+1. Do the *easy* joins first.
+2. Do the *hard* joins last.
+
+Would you filter by cuisine, or buffer by location first?
 
 . . .
 
-*Find me a nearby family-style Italian restaurant in New York.*
+&nbsp;
 
-Would you filter by cuisine, or buffer first? **Does the order change the answer?**
+**Does the order change the answer?**
 
 ::: {.notes}
 
@@ -525,19 +544,35 @@ Link to the vote: this is position 1 (the local and particular) and position 2 (
 
 :::
 
-## When Do You Stop?
+## What's the Right Filter?
 
-A project linking administrative data sets built up about **280 matching rules**.
+@chi:2021 wrote about **280 matching rules in SQL** to link EPC and price paid data.
 
 . . .
 
-It matched more records. It also could not be held in anyone's head, and risked matching things that don't match.
+&nbsp;
+
+@Hubbard:2024 used an **object-oriented approach** to do the same and added planning applications.
+
+. . . 
+
+&nbsp;
+
+My 'No Space Like Home' project uses an **AI-written NLP approach** to do the same and added Zoopla listings.
 
 ::: {.notes}
 
-Say: the answer to "when do I stop refining the match?" is judgement: how much time you're willing to put in, and what you get back. The project peeled off a smaller group of records at each step (exact matches first, then picking apart the addresses), and each rule came from sampling the records that were left. A strategy that matches the most records can still be brittle and overfitted. The examples in the practical answers are deliberately crude.
+@chi:2021 is the reference data set from the UK Data Archive. It also cannot be held in anyone's head.
 
-Link: for Question 3, a simple, explainable definition beats a complicated one you cannot justify.
+The answer to "what's the right filter" is the same as "when do I stop refining the match?": it's judgement. How much time you're willing to put in, and what you get back. 
+
+- The SQL approach peels off a smaller group of records at each step (exact matches first, then picking apart the addresses), and each rule came from sampling the records that were left. 
+- The OO approach tried to write rules for converting addresses from each source to a common format according to the pecularities of the data.
+- The NLP approach tries to recognise the different parts of an address regardless of how they're formatted and align these to a common format.
+
+Until recently, the SQL approach was the top-performing one. But the strategy that matches the most records can still be brittle and overfitted and it's especially tricky if you can't *explain* what it's doing. That's one of the reasons that the examples in the practical answers are deliberately crude.
+
+For Question 3, a simple, explainable definition beats a complicated one you cannot justify.
 
 :::
 
@@ -548,7 +583,7 @@ Link: for Question 3, a simple, explainable definition beats a complicated one y
 In your groups:
 
 1. Write down the **one thing** that is stopping you.
-2. Work on it for the next 15 minutes.
+2. Work on it for the next 5-10 minutes.
 3. Still stuck? Ask a neighbouring group, then put your hand up.
 
 ::: {.notes}
@@ -563,9 +598,11 @@ If groups finish early or aren't stuck, ask them to swap with the neighbouring g
 
 ## What Happens Next
 
-- Submit on **Moodle** by **{{< var assess.group-date >}} at {{< var assess.group-time >}}**.
 - This is the last session.
-- General questions: **Slack**, so everyone sees the answer. Personal questions: **email**.
+- Submit Group Self-Evaluation on **Moodle** by **{{< var assess.peer-date >}} at {{< var assess.peer-time >}}**.
+- Submit QMD and PDF on **Moodle** by **{{< var assess.group-date >}} at {{< var assess.group-time >}}**.
+- General questions: **Slack**, so everyone sees the answer. 
+- Personal questions: **email**.
 
 ::: {.notes}
 
@@ -592,8 +629,14 @@ Some questions repeat Checkpoint 1, so we can compare. Others ask you to look ba
 # So Lastly... {.center}
 
 > Stop. Read. Think.
->
-> And *then* act.
+
+. . . 
+
+> *Then* write.
+
+. . . 
+
+> But never forget that writing *is* thinking.
 
 ::: {.notes}
 
