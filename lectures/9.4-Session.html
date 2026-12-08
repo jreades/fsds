@@ -653,7 +653,7 @@ What does a geographer add to data science?
 </section>
 <section id="how-many-rows" class="slide level2 scrollable">
 <h2>1. How Many Rows?</h2>
-<div id="b8248bcd" class="cell" data-execution_count="1">
+<div id="7a863940" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a aria-label="2"></a></span>
 <span id="cb1-3"><a aria-label="3"></a>df1 <span class="op">=</span> pd.DataFrame({</span>
@@ -675,10 +675,27 @@ What does a geographer add to data science?
 <li><code>5</code>, <code>5</code>, <code>7</code></li>
 <li><code>4</code>, <code>6</code>, <code>6</code></li>
 </ol>
+<div class="fragment">
+<p><strong>Answer: 2.</strong> <code>4</code>, <code>6</code>, <code>7</code></p>
+<aside class="notes">
+<p>The expected wrong answers are 1 and 3 (people forget that sensor 1 appears twice in the second table, so one row on the left becomes two). Count hands.</p>
+<p>Say: the inner join keeps only the sensors in both (1, 3, 4), and sensor 1 matches two rows. The left join keeps sensors 2 and 5 with no data. The outer join also keeps sensor 6, which has no place. Each join is a different answer to “which things count?”.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
 </section>
 <section id="what-is-the-average-age" class="slide level2 scrollable">
 <h2>2. What Is the Average Age?</h2>
-<div id="442a77f1" class="cell" data-execution_count="3">
+<div id="e0869960" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a aria-label="3"></a></span>
@@ -697,10 +714,27 @@ What does a geographer add to data science?
 <li><code>nan</code></li>
 <li>An error</li>
 </ol>
+<div class="fragment">
+<p><strong>Answer: 2.</strong> <code>21.25</code>: <code>sum</code> is 85 over the 4 non-missing ages, not 5.</p>
+<aside class="notes">
+<p>The expected wrong answers are 1 (people divide by five, as if the missing age were zero) and 3. Count hands.</p>
+<p>Say: pandas skips the missing value, so the mean is over four people, not five. That is week 6 again: a missing value isn’t nothing, and the group’s mean now says nothing about the person with no age.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
 </section>
 <section id="who-is-inside-the-borough" class="slide level2 scrollable">
 <h2>3. Who Is Inside the Borough?</h2>
-<div id="1fd425c7" class="cell" data-execution_count="5">
+<div id="7eedad11" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
 <span id="cb3-2"><a aria-label="2"></a><span class="im">from</span> shapely.geometry <span class="im">import</span> box, Point</span>
 <span id="cb3-3"><a aria-label="3"></a></span>
@@ -724,7 +758,7 @@ What does a geographer add to data science?
 <li><code>2</code>, then <code>3</code></li>
 </ol>
 </div><div class="column" style="width:65%;">
-<div id="defdfc5e" class="cell" data-execution_count="6">
+<div id="f07aff7b" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -734,6 +768,23 @@ What does a geographer add to data science?
 </div>
 </div>
 </div></div>
+<div class="fragment">
+<p><strong>Answer: 2.</strong> <code>1</code>, then <code>2</code>.</p>
+<aside class="notes">
+<p>Built from the “A Spatial Join” slide in 9.2 (<code>predicate='within'</code>). The expected wrong answer is 3 (people assume the boundary is inside). Count hands.</p>
+<p>Say: a point on the edge is not <em>within</em> the borough but does <em>intersect</em> it. The predicate decides who counts as in Hackney. For Question 3, a property on a boundary is in or out of the policy depending on a word in your code.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
 </section></section>
 <section>
 <section id="what-gets-left-out" class="title-slide slide level1 center">
@@ -743,6 +794,61 @@ What does a geographer add to data science?
 <section id="which-join-did-you-use" class="slide level2">
 <h2>Which Join Did You Use?</h2>
 <p>Recall: the sensors from <a href="#/how-many-rows">snippet 1</a>, joined three ways.</p>
+<div id="fdbce9fc" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Rows</th>
+<th data-quarto-table-cell-role="th">Matched</th>
+<th data-quarto-table-cell-role="th">Sensor, no reading</th>
+<th data-quarto-table-cell-role="th">Reading, no sensor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">inner</th>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">left</th>
+<td>6</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">outer</th>
+<td>7</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
 <div class="fragment">
 <p>So when you want to know how many properties are affected by the proposal, which join can give you that number?</p>
 <aside class="notes">
