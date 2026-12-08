@@ -62,3 +62,4 @@ General lessons from working sessions, as `[LEARN:category]` entries. Machine- a
 - [LEARN:slides] Overflow fixed with `{.smaller}` → redesign instead (columns, a fragment build, a recap slide, code in notes, a one-line generated answer).
 - [LEARN:sessions] A data example used once and dropped → carry one small dataset through a whole sequence (raw HTML → cleaned → dummies/one-hot → BoW → TCM) so the rows stay fixed and only the columns change.
 - [LEARN:tools] `.venv/bin/python` missing after a Homebrew Python upgrade → use the conda `sds` env (pymupdf installed there 2026-12-06).
+- [LEARN:ipac] IPAC groups: custom names (even simplified signup names) → only `Group n` is accepted, and an upload naming a group that does not exist is rejected; create N+1 groups (extra one for students not on the signup form) before copying the member list.
